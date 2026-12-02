@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORA+ · Movilidad urbana por suscripción o compra</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HERO CON VÍDEO -->
+  <header class="hero">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="imagenes/poster-velora.jpg"
+    >
+      <source src="imagenes/video_banner.mp4" type="video/mp4" />
+    </video>
+
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="navbar__left">
+        <a href="#" class="navbar__logo" aria-label="Inicio VELORA+">
+          <img src="imagenes/Logotipo VELORA .png" alt="VELORA +" />
+        </a>
+
+        <ul class="navbar__links">
+          <li><a href="#test">Test de compatibilidad</a></li>
+          <li><a href="#bicis">Bicis</a></li>
+          <li><a href="#talleres">Talleres</a></li>
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        class="navbar__toggle"
+        id="mobile-menu-btn"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <i data-lucide="menu" id="mobile-menu-icon" aria-hidden="true"></i>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+      <ul class="mobile-menu__list">
+        <li><a href="#test" onclick="closeMobileMenu()">Test de compatibilidad <i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="#bicis" onclick="closeMobileMenu()">Bicis <i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
+        <li><a href="#talleres" onclick="closeMobileMenu()">Talleres <i data-lucide="chevron-right" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="hero__content">
+      <h1 class="hero__title">
+        Dress smart.<br />
+        Ride smarter<br />
+        with VELORA+
+      </h1>
+
+      <p class="hero__subtitle">
+        E-bikes urbanas con suscripción flexible o compra directa, respaldadas por 25 años de experiencia, talleres asociados y cobertura MAPFRE.
+      </p>
+
+      <a href="#test" class="hero__cta">
+        Hacer el test de compatibilidad <span class="hero__cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- TEST DE COMPATIBILIDAD -->
+    <section id="test" class="band alt">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Smart Mobility Quiz</span>
+          <h2>Encuentra tu bici ideal</h2>
+          <p class="lede">Responde a cuatro preguntas rápidas y te recomendamos modelo, modalidad y duración según tu trayecto.</p>
+        </div>
+
+        <div class="tile quiz-shell" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- BICIS -->
+    <section id="bicis" class="band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Nuestras e-bikes</span>
+          <h2>Elige cómo moverte</h2>
+          <p class="lede">Suscripciones de 3, 6 o 12 meses con prueba gratuita de 30 días en Fold Plus y Urban Pro, o compra directa con financiación.</p>
+        </div>
+
+        <div class="segmented-wrap">
+          <div class="segmented" role="group" aria-label="Modalidad de acceso">
+            <button type="button" class="seg-btn active" id="mode-sub-btn" onclick="setCatalogMode('subscription')">
+              Suscripción mensual
+            </button>
+            <button type="button" class="seg-btn" id="mode-buy-btn" onclick="setCatalogMode('purchase')">
+              Compra directa
+            </button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Duración de contrato de suscripción" id="duration-segmented">
+            <button type="button" class="seg-btn active" id="dur-12-btn" onclick="setSubDuration(12)">
+              12 meses
+            </button>
+            <button type="button" class="seg-btn" id="dur-6-btn" onclick="setSubDuration(6)">
+              6 meses
+            </button>
+            <button type="button" class="seg-btn" id="dur-3-btn" onclick="setSubDuration(3)">
+              3 meses
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-cards"></div>
+        <div id="catalog-selection-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+
+        <div class="tile accessories-strip">
+          <div class="accessories-strip__header">
+            <div>
+              <span class="eyebrow">Accesorios opcionales</span>
+              <h3>Personaliza tu desplazamiento</h3>
+            </div>
+            <p class="accessories-strip__note">Disponibles por separado; la bolsa delantera desmontable es tuya incluso si devuelves la suscripción.</p>
+          </div>
+          <div class="accessories-grid">
+            <div class="acc-item">
+              <strong>Soporte smartphone</strong>
+              <span>19,99 €</span>
+            </div>
+            <div class="acc-item">
+              <strong>Luz LED distancia / logo</strong>
+              <span>34,99 €</span>
+            </div>
+            <div class="acc-item">
+              <strong>Bolsa / mochila delantera</strong>
+              <span>54,99 €</span>
+            </div>
+            <div class="acc-item">
+              <strong>Iniciales en cuadro (compra)</strong>
+              <span>14,99 €</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALLERES -->
+    <section id="talleres" class="band alt">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Talleres y garantías</span>
+          <h2>Mantenimiento y soporte en todo el trayecto</h2>
+          <p class="lede">Red de talleres asociados para recogida, revisiones preventivas, reparaciones y asistencia respaldada por MAPFRE.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="tile pillar-card">
+            <div class="pillar-icon"><i data-lucide="wrench" aria-hidden="true"></i></div>
+            <h3>Revisiones y asistencia</h3>
+            <p>Inspecciones de frenos, neumáticos, transmisión y diagnóstico de batería en talleres asociados, con objetivo de bici de sustitución en 48h laborables en casos elegibles.</p>
+          </article>
+
+          <article class="tile pillar-card">
+            <div class="pillar-icon"><i data-lucide="shield-check" aria-hidden="true"></i></div>
+            <h3>Garantía y cobertura antirrobo</h3>
+            <p>3 años de garantía legal en bicicletas nuevas, protección antirrobo durante el primer año (o vigencia hasta 12 meses en suscripción) y sello conjunto con MAPFRE.</p>
+          </article>
+
+          <article class="tile pillar-card">
+            <div class="pillar-icon"><i data-lucide="recycle" aria-hidden="true"></i></div>
+            <h3>Financiación y Second Life</h3>
+            <p>Financiación en 12 cuotas (9,5% TIN / 9,92% TAE, sin entrada ni comisión de apertura) y programa <em>Second Life</em> con Urban Fold reacondicionadas y 1 año de garantía.</p>
+          </article>
+        </div>
+
+        <div class="workshops-showcase">
+          <div class="workshops-showcase__head">
+            <h3>Zonas y talleres de referencia</h3>
+            <p>Despliegue inicial en grandes núcleos urbanos (Madrid, Barcelona, Bilbao y más zonas asociadas) con cita previa desde la web o app.</p>
+          </div>
+          <div class="zones-summary-grid" id="workshops-directory"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL DE RESERVA SIMULADA -->
+    <div
+      class="modal-backdrop"
+      id="reservation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="modal-title">Reserva</h2>
+            <p class="modal-subtitle">Elige tu zona para ver talleres cercanos y puntos de recogida disponibles.</p>
+          </div>
+          <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar ventana de reserva">
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>VELORA+</strong>
+        <p>Movilidad eléctrica urbana · Respaldado por 25 años de experiencia de Velora y alianza con MAPFRE.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#test">Test</a>
+        <a href="#bicis">Bicis</a>
+        <a href="#talleres">Talleres</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const QUIZ_QUESTIONS = [
+      {
+        id: "commute",
+        title: "¿Cómo es tu desplazamiento habitual entre semana?",
+        hint: "Elige la opción que mejor encaje con tu día a día.",
+        options: [
+          {
+            id: "multimodal",
+            title: "Combino bici con metro, cercanías o autobús",
+            desc: "Necesito plegarla y subirla al transporte con facilidad (primera/última milla).",
+            scores: { fold: 3, pro: 0, sub: 1, buy: 0, duration: 6 }
+          },
+          {
+            id: "direct",
+            title: "Trayecto directo, sin transporte público",
+            desc: "De puerta a puerta en bici, con mayor autonomía y asistencia en cuestas.",
+            scores: { fold: 0, pro: 3, sub: 0, buy: 1, duration: 12 }
+          },
+          {
+            id: "occasional",
+            title: "Uso urbano mixto",
+            desc: "Alterno días de bici, recados o planes por el centro.",
+            scores: { fold: 1, pro: 2, sub: 1, buy: 0, duration: 6 }
+          }
+        ]
+      },
+      {
+        id: "storage",
+        title: "¿Dónde guardas la bici habitualmente?",
+        hint: "Piensa en el espacio que tienes en casa, oficina o estación.",
+        options: [
+          {
+            id: "compact",
+            title: "En casa, bajo el escritorio o en espacio reducido",
+            desc: "Me viene bien plegarla o que ocupe poco sitio.",
+            scores: { fold: 3, pro: 0, sub: 0, buy: 0 }
+          },
+          {
+            id: "garage",
+            title: "En garaje, trastero o parking",
+            desc: "Tengo espacio cómodo para dejarla con cuadro fijo.",
+            scores: { fold: 0, pro: 3, sub: 0, buy: 1 }
+          }
+        ]
+      },
+      {
+        id: "budget",
+        title: "¿Cómo prefieres pagar?",
+        hint: "Puedes empezar por suscripción o comprar directamente.",
+        options: [
+          {
+            id: "monthly",
+            title: "Cuota mensual sin entrada alta",
+            desc: "Prefiero pagar mes a mes con mantenimiento incluido.",
+            scores: { fold: 0, pro: 0, sub: 3, buy: 0, duration: 12 }
+          },
+          {
+            id: "trial_first",
+            title: "Probar con flexibilidad primero",
+            desc: "Me interesa suscripción y valorar prueba de 30 días.",
+            scores: { fold: 1, pro: 0, sub: 3, buy: 0, duration: 3 }
+          },
+          {
+            id: "ownership",
+            title: "Comprar la bici en propiedad",
+            desc: "Prefiero compra directa (o financiación en 12 cuotas).",
+            scores: { fold: 0, pro: 1, sub: 0, buy: 4 }
+          }
+        ]
+      },
+      {
+        id: "service",
+        title: "¿Qué valoras más en el servicio?",
+        hint: "Última pregunta para ajustar la recomendación.",
+        options: [
+          {
+            id: "max_peace",
+            title: "Máxima tranquilidad y cobertura",
+            desc: "Revisiones, asistencia y sustitución en 48h laborables en casos elegibles.",
+            scores: { fold: 0, pro: 1, sub: 2, buy: 0, tier: "plus", duration: 12 }
+          },
+          {
+            id: "balanced",
+            title: "Equilibrio entre precio y uso diario",
+            desc: "Lo esencial para moverme cada día con coste predecible.",
+            scores: { fold: 1, pro: 0, sub: 2, buy: 0, tier: "essential", duration: 6 }
+          },
+          {
+            id: "long_warranty",
+            title: "Prestaciones superiores a largo plazo",
+            desc: "Más revisiones programadas y equipamiento completo.",
+            scores: { fold: 0, pro: 2, sub: 0, buy: 4, tier: "premium" }
+          }
+        ]
+      }
+    ];
+
+    const ZONE_LOCATIONS = {
+      madrid: {
+        label: "Madrid",
+        workshops: [
+          {
+            id: "mad-t1",
+            name: "Taller VELORA+ Chamberí",
+            detail: "C/ de Trafalgar, 18 · Lun–Sáb 09:00–20:00 · Revisión y asistencia"
+          },
+          {
+            id: "mad-t2",
+            name: "Taller Asociado Arganzuela",
+            detail: "P.º de las Delicias, 54 · Lun–Vie 09:30–19:30 · Puesta a punto"
+          }
+        ],
+        pickups: [
+          {
+            id: "mad-p1",
+            name: "Hub Recogida Atocha / Centro",
+            detail: "Entrega estimada en 48h · Cita previa incluida"
+          },
+          {
+            id: "mad-p2",
+            name: "Punto VELORA+ Nuevos Ministerios",
+            detail: "Recogida rápida y explicación de uso en la zona"
+          }
+        ]
+      },
+      barcelona: {
+        label: "Barcelona",
+        workshops: [
+          {
+            id: "bcn-t1",
+            name: "Taller VELORA+ Eixample",
+            detail: "C/ d'Enric Granados, 72 · Lun–Sáb 09:00–20:00 · Taller oficial"
+          }
+        ],
+        pickups: [
+          {
+            id: "bcn-p1",
+            name: "Punto de Recogida Poblenou",
+            detail: "C/ de Pere IV, 110 · Entrega estimada en 48–72h"
+          },
+          {
+            id: "bcn-p2",
+            name: "Punto de Recogida Sants",
+            detail: "Junto a estación · Ideal para combinar con tren"
+          }
+        ]
+      },
+      bilbao: {
+        label: "Bilbao",
+        workshops: [
+          {
+            id: "bio-t1",
+            name: "Taller Asociado Abando",
+            detail: "C/ Ercilla, 24 · Lun–Vie 09:00–19:30 · Revisión y mantenimiento"
+          }
+        ],
+        pickups: [
+          {
+            id: "bio-p1",
+            name: "Punto de Recogida Moyúa / Intermodal",
+            detail: "Entrega estimada en 48–72h · Cita previa incluida"
+          }
+        ]
+      },
+      valencia: {
+        label: "Valencia",
+        workshops: [
+          {
+            id: "vlc-t1",
+            name: "Taller Asociado Ruzafa",
+            detail: "C/ de Russafa, 39 · Lun–Vie 09:00–19:30 · Mantenimiento y batería"
+          }
+        ],
+        pickups: [
+          {
+            id: "vlc-p1",
+            name: "Punto de Recogida Turia / Centro",
+            detail: "Entrega estimada en 72h · Ajuste de sillín incluido"
+          }
+        ]
+      },
+      sevilla: {
+        label: "Sevilla",
+        workshops: [
+          {
+            id: "svq-t1",
+            name: "Taller Asociado Nervión",
+            detail: "Av. Eduardo Dato, 45 · Lun–Vie 09:30–19:30 · Revisión completa"
+          }
+        ],
+        pickups: [
+          {
+            id: "svq-p1",
+            name: "Punto de Recogida Santa Justa",
+            detail: "Entrega estimada en 72h · Recogida en horario amplio"
+          }
+        ]
+      },
+      "castilla-la-mancha": {
+        label: "Castilla-La Mancha",
+        workshops: [
+          {
+            id: "clm-t1",
+            name: "Taller Asociado Alcázar de San Juan",
+            detail: "C/ Castelar, 28 · Lun–Vie 09:00–19:00 · Servicio técnico local"
+          },
+          {
+            id: "clm-t2",
+            name: "Taller Asociado Ciudad Real",
+            detail: "C/ de la Mata, 15 · Lun–Vie 09:30–19:30 · Revisiones y recambios"
+          }
+        ],
+        pickups: [
+          {
+            id: "clm-p1",
+            name: "Punto de Recogida Estación Alcázar",
+            detail: "Entrega programada · Coordinación directa por SMS/email"
+          }
+        ]
+      }
+    };
+
+    let appState = {
+      quizStep: 0,
+      quizAnswers: {},
+      quizCompleted: false,
+      recommendedModel: null,
+      recommendedMode: null,
+      recommendedDuration: 12,
+      catalogMode: "subscription",
+      subDuration: 12,
+      selectedPlan: null
+    };
+
+    let reservationState = {
+      planLabel: "",
+      zone: "madrid",
+      size: "M (1,65–1,80 m)",
+      workshopId: "",
+      pickupId: "",
+      contactName: "",
+      confirmedBooking: null
+    };
+
+    function refreshIcons() {
+      if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+        lucide.createIcons();
+      }
+    }
+
+    function toggleMobileMenu() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      if (!btn || !menu) return;
+      const isOpen = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.setAttribute("aria-label", isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+    }
+
+    function closeMobileMenu() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      if (!btn || !menu) return;
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "Abrir menú de navegación");
+    }
+
+    function computeQuizResult() {
+      let fold = 0, pro = 0, sub = 0, buy = 0;
+      let preferredTier = "plus";
+      let durationVotes = { 12: 0, 6: 0, 3: 0 };
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const chosenId = appState.quizAnswers[q.id];
+        const opt = q.options.find((o) => o.id === chosenId);
+        if (opt) {
+          fold += opt.scores.fold || 0;
+          pro += opt.scores.pro || 0;
+          sub += opt.scores.sub || 0;
+          buy += opt.scores.buy || 0;
+          if (opt.scores.tier) preferredTier = opt.scores.tier;
+          if (opt.scores.duration) durationVotes[opt.scores.duration] += 1;
+        }
+      });
+
+      const model = fold >= pro ? "fold" : "pro";
+      const mode = buy > sub ? "purchase" : "subscription";
+      const suggestedDuration = Object.entries(durationVotes)
+        .sort((a, b) => b[1] - a[1])[0][0];
+
+      appState.recommendedModel = model;
+      appState.recommendedMode = mode;
+      appState.recommendedDuration = Number(suggestedDuration);
+
+      return {
+        model,
+        mode,
+        preferredTier,
+        duration: Number(suggestedDuration)
+      };
+    }
+
+    function getPriceForResult(res) {
+      const isFold = res.model === "fold";
+      const isSub = res.mode === "subscription";
+
+      if (isFold && isSub) {
+        if (res.preferredTier === "essential") {
+          return res.duration === 12 ? "59 €/mes" : res.duration === 6 ? "69 €/mes" : "79 €/mes";
+        }
+        return res.duration === 12 ? "65 €/mes" : res.duration === 6 ? "75 €/mes" : "85 €/mes";
+      }
+      if (isFold && !isSub) {
+        return "949 €";
+      }
+      if (!isFold && isSub) {
+        return res.duration === 12 ? "75 €/mes" : res.duration === 6 ? "99 €/mes" : "105 €/mes";
+      }
+      return res.preferredTier === "premium" ? "3.499 €" : "3.199 €";
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      if (!container) return;
+
+      if (appState.quizCompleted) {
+        const res = computeQuizResult();
+        const isFold = res.model === "fold";
+        const isSub = res.mode === "subscription";
+        const modelLabel = isFold ? "Urban Fold" : "Urban Pro";
+        const modeLabel = isSub ? `Suscripción (${res.duration} meses)` : "Compra directa";
+        const priceLine = getPriceForResult(res);
+
+        container.innerHTML = `
+          <div class="quiz-result-grid">
+            <div>
+              <div class="result-badge-row">
+                <span class="chip">Resultado del test</span>
+                <span class="chip positive">${modelLabel}</span>
+                <span class="chip neutral">${modeLabel}</span>
+              </div>
+              <h3 class="result-title">${modelLabel} · ${isSub ? `Suscripción ${res.duration}m` : "Compra"}</h3>
+              <ul class="result-reasons">
+                <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>${isFold ? "Cuadro plegable (250W, batería 360Wh, 40–50 km): ideal para combinar con transporte público o guardar en poco espacio." : "Cuadro fijo (250W · 60Nm, batería 500Wh, 70–100 km): pensada para trayectos directos y mayor estabilidad diaria."}</span></li>
+                <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>${isSub ? `La duración de ${res.duration} meses encaja con tu ritmo, con mantenimiento y protección antirrobo en el primer año.` : "La compra directa se adapta a quien busca tener la bici en propiedad con 3 años de garantía legal."}</span></li>
+              </ul>
+              <div class="result-actions">
+                <button type="button" class="btn-primary" onclick="applyQuizRecommendation()">
+                  <span>Ver en bicis</span>
+                  <i data-lucide="arrow-down" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn-secondary" onclick="resetQuiz()">
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                  <span>Repetir test</span>
+                </button>
+              </div>
+            </div>
+            <div class="result-price-box">
+              <div class="result-price-label">Tarifa sugerida</div>
+              <div class="result-price-main">${priceLine}</div>
+              <p class="result-price-note">
+                ${isSub ? `Cuota orientativa para contrato de ${res.duration} meses.` : "Precio de compra directa (IVA y servicios según paquete)."}
+              </p>
+            </div>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      const q = QUIZ_QUESTIONS[appState.quizStep];
+      const selected = appState.quizAnswers[q.id] || "";
+      const pct = Math.round(((appState.quizStep + 1) / QUIZ_QUESTIONS.length) * 100);
+
+      container.innerHTML = `
+        <div class="quiz-header">
+          <span class="quiz-step-label">Pregunta ${appState.quizStep + 1} de ${QUIZ_QUESTIONS.length}</span>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" style="width: ${pct}%;"></div>
+          </div>
+        </div>
+        <h3 class="quiz-question-title">${q.title}</h3>
+        <p class="quiz-question-hint">${q.hint}</p>
+        <div class="quiz-options">
+          ${q.options.map((opt) => {
+            const isSel = selected === opt.id ? "selected" : "";
+            return `
+              <button type="button" class="quiz-option ${isSel}" onclick="chooseQuizOption('${q.id}', '${opt.id}')">
+                <div>
+                  <span class="quiz-option-title">${opt.title}</span>
+                  <span class="quiz-option-desc">${opt.desc}</span>
+                </div>
+                <i data-lucide="${selected === opt.id ? "check-circle-2" : "circle"}" aria-hidden="true"></i>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="quiz-nav">
+          <button type="button" class="btn-secondary" onclick="prevQuizStep()" ${appState.quizStep === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ""}>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Anterior</span>
+          </button>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    function chooseQuizOption(questionId, optionId) {
+      appState.quizAnswers[questionId] = optionId;
+      if (appState.quizStep < QUIZ_QUESTIONS.length - 1) {
+        appState.quizStep += 1;
+      } else {
+        appState.quizCompleted = true;
+      }
+      renderQuiz();
+      renderCatalog();
+    }
+
+    function prevQuizStep() {
+      if (appState.quizStep > 0) {
+        appState.quizStep -= 1;
+        renderQuiz();
+      }
+    }
+
+    function resetQuiz() {
+      appState.quizStep = 0;
+      appState.quizAnswers = {};
+      appState.quizCompleted = false;
+      appState.recommendedModel = null;
+      appState.recommendedMode = null;
+      appState.recommendedDuration = 12;
+      renderQuiz();
+      renderCatalog();
+    }
+
+    function applyQuizRecommendation() {
+      if (appState.recommendedMode) {
+        appState.catalogMode = appState.recommendedMode;
+      }
+      if (appState.catalogMode === "subscription" && appState.recommendedDuration) {
+        appState.subDuration = appState.recommendedDuration;
+      }
+      renderCatalog();
+      document.getElementById("bicis")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setCatalogMode(mode) {
+      appState.catalogMode = mode;
+      renderCatalog();
+    }
+
+    function setSubDuration(months) {
+      appState.subDuration = months;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      document.getElementById("mode-sub-btn")?.classList.toggle("active", appState.catalogMode === "subscription");
+      document.getElementById("mode-buy-btn")?.classList.toggle("active", appState.catalogMode === "purchase");
+
+      const durWrap = document.getElementById("duration-segmented");
+      if (durWrap) {
+        durWrap.style.display = appState.catalogMode === "subscription" ? "inline-flex" : "none";
+      }
+      [12, 6, 3].forEach((m) => {
+        document.getElementById(`dur-${m}-btn`)?.classList.toggle("active", appState.subDuration === m);
+      });
+
+      const cards = document.getElementById("catalog-cards");
+      if (!cards) return;
+
+      const foldPriceEss = appState.subDuration === 12 ? 59 : appState.subDuration === 6 ? 69 : 79;
+      const foldPricePlus = appState.subDuration === 12 ? 65 : appState.subDuration === 6 ? 75 : 85;
+      const proPriceSub = appState.subDuration === 12 ? 75 : appState.subDuration === 6 ? 99 : 105;
+      const durText = `${appState.subDuration} meses`;
+
+      const recFold = appState.quizCompleted && appState.recommendedModel === "fold";
+      const recPro = appState.quizCompleted && appState.recommendedModel === "pro";
+
+      const foldTiersHtml = appState.catalogMode === "subscription"
+        ? `
+          <div class="tier-list">
+            <div class="tier-panel">
+              <div class="tier-top">
+                <span class="tier-name">Fold Essential</span>
+                <span class="tier-price">${foldPriceEss} €<span>/mes</span></span>
+              </div>
+              <div class="tier-meta">Contrato ${durText} · Fianza reembolsable 99 €</div>
+              <ul class="tier-bullets">
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Mantenimiento, reparaciones elegibles, candado y antirrobo 1.er año</span></li>
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Plegado ágil para transporte urbano y ahorro de espacio</span></li>
+              </ul>
+              <div class="tier-action">
+                <button type="button" class="btn-primary full-width" onclick="selectPlan('Fold Essential (${foldPriceEss} €/mes · ${durText})')">
+                  Seleccionar plan
+                </button>
+              </div>
+            </div>
+
+            <div class="tier-panel featured">
+              <div class="tier-top">
+                <span class="tier-name">Fold Plus</span>
+                <span class="tier-price">${foldPricePlus} €<span>/mes</span></span>
+              </div>
+              <div class="tier-meta">Contrato ${durText} · 0 € fianza · Prueba gratuita 30 días</div>
+              <ul class="tier-bullets">
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Soporte prioritario y sustitución en 48h laborables en casos elegibles</span></li>
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Incluye soporte para smartphone y cancelación sin coste en prueba de 30 días</span></li>
+              </ul>
+              <div class="tier-action">
+                <button type="button" class="btn-primary full-width" onclick="selectPlan('Fold Plus (${foldPricePlus} €/mes · ${durText})')">
+                  Seleccionar plan
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="tier-list">
+            <div class="tier-panel featured">
+              <div class="tier-top">
+                <span class="tier-name">Urban Fold · Compra</span>
+                <span class="tier-price">949 €</span>
+              </div>
+              <div class="tier-meta">5 colores a elegir · 3 años de garantía legal</div>
+              <ul class="tier-bullets">
+                <li><i data-lucide="check" aria-hidden="true"></i><span>1 revisión preventiva en el 1.er año + protección antirrobo 1.er año + candado</span></li>
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Motor 250W · Batería 360Wh (40–50 km de autonomía estimada)</span></li>
+              </ul>
+              <div class="tier-action">
+                <button type="button" class="btn-primary full-width" onclick="selectPlan('Compra Urban Fold (949 €)')">
+                  Seleccionar modelo
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+      const proTiersHtml = appState.catalogMode === "subscription"
+        ? `
+          <div class="tier-list">
+            <div class="tier-panel featured">
+              <div class="tier-top">
+                <span class="tier-name">Urban Pro · Suscripción</span>
+                <span class="tier-price">${proPriceSub} €<span>/mes</span></span>
+              </div>
+              <div class="tier-meta">Contrato ${durText} · 0 € fianza · Prueba gratuita 30 días</div>
+              <ul class="tier-bullets">
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Mantenimiento, antirrobo 1.er año, candado y sustitución 48h laborables</span></li>
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Incluye soporte para smartphone y luz LED de distancia / logo VELORA+</span></li>
+              </ul>
+              <div class="tier-action">
+                <button type="button" class="btn-primary full-width" onclick="selectPlan('Urban Pro Suscripción (${proPriceSub} €/mes · ${durText})')">
+                  Seleccionar plan
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="tier-list">
+            <div class="tier-panel">
+              <div class="tier-top">
+                <span class="tier-name">Urban Pro Mid</span>
+                <span class="tier-price">3.199 €</span>
+              </div>
+              <div class="tier-meta">2 revisiones preventivas en 5 años · 3 años de garantía legal</div>
+              <ul class="tier-bullets">
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Cuadro fijo, motor 250W (60Nm) y batería 500Wh (70–100 km)</span></li>
+                <li><i data-lucide="check" aria-hidden="true"></i><span>App y acceso a talleres asociados; financiación en 12 cuotas disponible</span></li>
+              </ul>
+              <div class="tier-action">
+                <button type="button" class="btn-primary full-width" onclick="selectPlan('Urban Pro Mid (3.199 €)')">
+                  Seleccionar modelo
+                </button>
+              </div>
+            </div>
+
+            <div class="tier-panel featured">
+              <div class="tier-top">
+                <span class="tier-name">Urban Pro Premium</span>
+                <span class="tier-price">3.499 €</span>
+              </div>
+              <div class="tier-meta">5 revisiones en 5 años · Antirrobo 1.er año + candado incluidos</div>
+              <ul class="tier-bullets">
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Incluye soporte smartphone, luz LED de distancia e iniciales grabadas</span></li>
+                <li><i data-lucide="check" aria-hidden="true"></i><span>Máximo cuidado y equipamiento para trayectos diarios exigentes</span></li>
+              </ul>
+              <div class="tier-action">
+                <button type="button" class="btn-primary full-width" onclick="selectPlan('Urban Pro Premium (3.499 €)')">
+                  Seleccionar modelo
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+      cards.innerHTML = `
+        <article class="tile bike-card ${recFold ? "recommended-highlight" : ""}">
+          <div>
+            <div class="photo-placeholder" id="photo-urban-fold">
+              <img src="imagenes/Diseño Velora Fold.png" alt="Urban Fold" />
+            </div>
+            ${recFold ? '<div class="chip-row chip-top"><span class="chip positive">Recomendado por el test</span></div>' : ""}
+            <h3 class="bike-name">Urban Fold</h3>
+            <p class="bike-tagline">Plegable, ligera y pensada para combinar bici con tren, metro o autobús (250W · 360Wh · 40–50 km).</p>
+            ${foldTiersHtml}
+          </div>
+        </article>
+
+        <article class="tile bike-card ${recPro ? "recommended-highlight" : ""}">
+          <div>
+            <div class="photo-placeholder" id="photo-urban-pro">
+              <img src="imagenes/Diseño UrbanPro.png" alt="Urban Pro" />
+            </div>
+            ${recPro ? '<div class="chip-row chip-top"><span class="chip positive">Recomendado por el test</span></div>' : ""}
+            <h3 class="bike-name">Urban Pro</h3>
+            <p class="bike-tagline">Cuadro fijo y gran autonomía para desplazamientos directos en ciudad (250W · 60Nm · 500Wh · 70–100 km).</p>
+            ${proTiersHtml}
+          </div>
+        </article>
+      `;
+      refreshIcons();
+    }
+
+    function renderWorkshopsDirectory() {
+      const wrap = document.getElementById("workshops-directory");
+      if (!wrap) return;
+
+      wrap.innerHTML = Object.entries(ZONE_LOCATIONS).map(([key, zone]) => {
+        const mainWorkshop = zone.workshops[0];
+        return `
+          <div class="zone-summary-card">
+            <div class="zone-summary-card__top">
+              <strong>${zone.label}</strong>
+              <span class="chip neutral">${zone.workshops.length} ${zone.workshops.length === 1 ? "taller" : "talleres"}</span>
+            </div>
+            <p class="zone-summary-card__name">${mainWorkshop ? mainWorkshop.name : ""}</p>
+            <p class="zone-summary-card__detail">${mainWorkshop ? mainWorkshop.detail : ""}</p>
+            <button type="button" class="btn-secondary zone-summary-card__btn" onclick="openZoneInModal('${key}')">
+              Ver puntos en ${zone.label}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openZoneInModal(zoneKey) {
+      reservationState.zone = zoneKey;
+      const label = appState.selectedPlan || "Consulta de taller y recogida VELORA+";
+      openReservationModal(label);
+    }
+
+    function getDefaultPointsForZone(zoneKey) {
+      const z = ZONE_LOCATIONS[zoneKey] || ZONE_LOCATIONS.madrid;
+      return {
+        workshopId: z.workshops[0]?.id || "",
+        pickupId: z.pickups[0]?.id || ""
+      };
+    }
+
+    function openReservationModal(planLabel) {
+      const defaults = getDefaultPointsForZone(reservationState.zone);
+      reservationState = {
+        ...reservationState,
+        planLabel,
+        workshopId: defaults.workshopId,
+        pickupId: defaults.pickupId,
+        confirmedBooking: null
+      };
+
+      const modal = document.getElementById("reservation-modal");
+      if (!modal) return;
+      modal.classList.add("open");
+      renderReservationModal();
+    }
+
+    function closeReservationModal() {
+      const modal = document.getElementById("reservation-modal");
+      if (!modal) return;
+      modal.classList.remove("open");
+    }
+
+    function handleZoneChange(newZone) {
+      reservationState.zone = newZone;
+      const defaults = getDefaultPointsForZone(newZone);
+      reservationState.workshopId = defaults.workshopId;
+      reservationState.pickupId = defaults.pickupId;
+      reservationState.confirmedBooking = null;
+      renderReservationModal();
+    }
+
+    function renderReservationModal() {
+      const body = document.getElementById("modal-body");
+      if (!body) return;
+
+      const z = ZONE_LOCATIONS[reservationState.zone] || ZONE_LOCATIONS.madrid;
+
+      if (reservationState.confirmedBooking) {
+        const b = reservationState.confirmedBooking;
+        body.innerHTML = `
+          <div class="booking-confirmation">
+            <span class="chip positive">Reserva simulada confirmada</span>
+            <div class="booking-confirmation__code">Código: ${b.code}</div>
+            ${b.contactName ? `<p><strong>A nombre de:</strong> ${b.contactName}</p>` : ""}
+            <p><strong>Plan / Modelo:</strong> ${b.planLabel}</p>
+            <p><strong>Zona:</strong> ${b.zoneLabel}</p>
+            <p><strong>Taller asociado de referencia:</strong> ${b.workshopName}</p>
+            <p><strong>Punto de recogida elegido:</strong> ${b.pickupName}</p>
+            <p class="booking-confirmation__note">
+              Simulación de prototipo académico VELORA+ · Entrega y revisiones coordinadas con taller asociado y cobertura MAPFRE.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="reservationState.confirmedBooking = null; renderReservationModal();">
+              Modificar zona o datos
+            </button>
+            <button type="button" class="btn-primary" onclick="closeReservationModal()">
+              Listo
+            </button>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="modal-summary-card">
+          <div>
+            <div class="modal-summary-label">Selección actual</div>
+            <div class="modal-summary-plan">${reservationState.planLabel}</div>
+          </div>
+          <span class="chip">Reserva</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="res-zone">Zona / región</label>
+            <select id="res-zone" onchange="handleZoneChange(this.value)">
+              ${Object.entries(ZONE_LOCATIONS).map(([key, item]) => `
+                <option value="${key}" ${reservationState.zone === key ? "selected" : ""}>${item.label}</option>
+              `).join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="zone-points-grid">
+          <div class="zone-box">
+            <div class="zone-box__title">
+              <i data-lucide="wrench" aria-hidden="true"></i>
+              <span>Talleres cercanos en ${z.label}</span>
+            </div>
+            <div class="point-list">
+              ${z.workshops.map((w) => `
+                <label class="point-option">
+                  <input
+                    type="radio"
+                    name="res-workshop"
+                    value="${w.id}"
+                    ${reservationState.workshopId === w.id ? "checked" : ""}
+                    onchange="reservationState.workshopId = this.value"
+                  />
+                  <div>
+                    <strong>${w.name}</strong>
+                    <span>${w.detail}</span>
+                  </div>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="zone-box">
+            <div class="zone-box__title">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span>Lugares de recogida en ${z.label}</span>
+            </div>
+            <div class="point-list">
+              ${z.pickups.map((p) => `
+                <label class="point-option">
+                  <input
+                    type="radio"
+                    name="res-pickup"
+                    value="${p.id}"
+                    ${reservationState.pickupId === p.id ? "checked" : ""}
+                    onchange="reservationState.pickupId = this.value"
+                  />
+                  <div>
+                    <strong>${p.name}</strong>
+                    <span>${p.detail}</span>
+                  </div>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="res-name">Nombre para la reserva simulada (opcional)</label>
+          <input
+            type="text"
+            id="res-name"
+            placeholder="Ej. David González o Carmen Pérez"
+            value="${reservationState.contactName}"
+            oninput="reservationState.contactName = this.value"
+          />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeReservationModal()">Cancelar</button>
+          <button type="button" class="btn-primary" onclick="submitSimulatedReservation()">
+            <span>Confirmar reserva de prueba</span>
+            <i data-lucide="check" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    function submitSimulatedReservation() {
+      const z = ZONE_LOCATIONS[reservationState.zone] || ZONE_LOCATIONS.madrid;
+      const workshop = z.workshops.find((w) => w.id === reservationState.workshopId) || z.workshops[0];
+      const pickup = z.pickups.find((p) => p.id === reservationState.pickupId) || z.pickups[0];
+      const code = `VLR-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      reservationState.confirmedBooking = {
+        code,
+        contactName: reservationState.contactName.trim(),
+        planLabel: reservationState.planLabel,
+        zoneLabel: z.label,
+        size: reservationState.size,
+        workshopName: workshop ? workshop.name : "Taller VELORA+",
+        pickupName: pickup ? pickup.name : "Punto de recogida"
+      };
+
+      const box = document.getElementById("catalog-selection-feedback");
+      if (box) {
+        box.textContent = `Reserva simulada ${code}: ${reservationState.planLabel} · Recogida en ${reservationState.confirmedBooking.pickupName} (${z.label})`;
+        box.classList.add("visible");
+      }
+
+      renderReservationModal();
+    }
+
+    function selectPlan(label) {
+      appState.selectedPlan = label;
+      const box = document.getElementById("catalog-selection-feedback");
+      if (box) {
+        box.textContent = `Seleccionado: ${label}`;
+        box.classList.add("visible");
+      }
+      openReservationModal(label);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("mobile-menu-btn")?.addEventListener("click", toggleMobileMenu);
+      document.getElementById("modal-close-btn")?.addEventListener("click", closeReservationModal);
+
+      document.getElementById("reservation-modal")?.addEventListener("click", (e) => {
+        if (e.target.id === "reservation-modal") closeReservationModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeMobileMenu();
+          closeReservationModal();
+        }
+      });
+
+      renderQuiz();
+      renderCatalog();
+      renderWorkshopsDirectory();
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>
